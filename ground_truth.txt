@@ -1,0 +1,41 @@
+# Ground Truth — Test Videos and Post-Run Judgments
+#
+# Workflow: run the pipeline, then watch the review HTML output and fill in
+# the verdict fields below based on what you saw.
+
+[VIDEO 1]  # Validated Phase 2.8 — xBasQG_6p40
+url: https://www.youtube.com/watch?v=xBasQG_6p40
+rationale: |
+  "The Most Beautiful Shots In Movie History" — 222s montage of distinct
+  cinematic shots. 85 scenes at threshold=27 (64 at threshold=50).
+  Zero consecutive pairs with hamming <= 10 — every scene is a genuine
+  distinct visual composition. No repetition expected.
+expected_scenes: "~85 (±10%, i.e. 77-94 scenes at thresh=27)"
+expected_loop: "no_loop"
+
+[VIDEO 2]  # Replaced Phase 2.8 — Hgg7M3kSqyE FAILED validation
+             # Replacement: YUngJAyt4dg — (new video)
+url: https://www.youtube.com/watch?v=YUngJAyt4dg
+rationale: |
+  "Animated Background - Cozy Treehouse Fireplace" — 30s seamless animated
+  loop. Strong visual periodicity: 55/55 frame pairs similar at lag=5
+  (0.1s), 50/50 at lag=10 (0.2s). Fire flicker/light cycle ~0.5s–2s.
+  0 scenes at threshold=27 (continuous animated loop). Expected: loop
+  detected with high confidence.
+expected_scenes: "0 (one continuous animated loop)"
+expected_loop: "loop; pass_threshold: prominence_ratio > 1.5; expected_observed: prominence_ratio > 5.0 (regression flag if below); cycle_period: 1.25-2.5s (observed at lag 5-10 frames @ 4fps extraction)"
+
+[VIDEO 3]  # Replaced Phase 2.8 — C7OQHIpDlvA FAILED validation
+             # Replacement: jgBU9g4imLU — Crush (Drama) Shot in One Take
+url: https://www.youtube.com/watch?v=jgBU9g4imLU
+rationale: |
+  "Crush (Drama) | Shot in One Take" — 259s one-take short film by Film
+  Shortage. Explicitly a single unbroken shot. scenedetect finds 3 scenes
+  at threshold=27 (over-detection within single take, not hard cuts).
+  All 9 sampled frames have unique phashes — continuous visual evolution
+  with no repetition. No loop expected.
+expected_scenes: "1-5 (over-detection within single unbroken take, not hard cuts)"
+expected_loop: "no_loop"
+
+# Pass/fail criteria for the test as a whole are listed in HERMES.md
+# under "Test Exit Criteria".

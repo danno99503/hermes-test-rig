@@ -1,0 +1,21 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Artifact directories (keep structure, ignore contents)
+videos/*
+scenes/*
+loops/*
+audio/*
+subtitles/*
+metadata/*
+logs/*
+!videos/.gitkeep
+!scenes/.gitkeep
+!loops/.gitkeep
+!audio/.gitkeep
+!subtitles/.gitkeep
+!metadata/.gitkeep
+!logs/.gitkeep
